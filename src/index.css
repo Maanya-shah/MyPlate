@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MyPlate Design System: Dark Clean Green
+   Dark green → trust, health, growth
+   Soft green → success, progress
+   Amber / red → only for status (warnings, issues) */
+
+@layer base {
+  :root {
+    --background: 140 20% 98%;
+    --foreground: 150 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 30% 12%;
+
+    --primary: 152 55% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 25% 95%;
+    --secondary-foreground: 152 55% 20%;
+
+    --muted: 140 15% 95%;
+    --muted-foreground: 150 10% 42%;
+
+    --accent: 145 50% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 72% 51%;
+    --danger-foreground: 0 0% 100%;
+    --info: 199 70% 42%;
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 15% 88%;
+    --input: 140 15% 88%;
+    --ring: 152 55% 20%;
+    --radius: 0.5rem;
+
+    --header-bg: 152 55% 16%;
+    --header-foreground: 0 0% 100%;
+    --placeholder: 38 92% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+}
