@@ -12,7 +12,6 @@ npm test         # calc unit tests (vitest)
 npm run build    # type-check + production build → dist/
 ```
 
-## Where the numbers live
 
 **Everything is in [`src/data/project.ts`](src/data/project.ts).** Components never hardcode numbers;
 totals, percentages and variances are calculated in [`src/lib/calc.ts`](src/lib/calc.ts).
