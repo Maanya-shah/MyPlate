@@ -56,3 +56,22 @@ describe("if Workday becomes Committed", () => {
     }
   });
 });
+
+describe("schedule", () => {
+  it("Budget Bites extension is +20 days (Oct 9 → Oct 29)", async () => {
+    const { milestones } = await import("@/data/project");
+    const bb = milestones.flatMap(m => m.activities).find(a => a.name === "Budget Bites Online Competition")!;
+    expect(bb.plannedEnd).toBe("2026-10-09");
+    expect(c.slipDays(bb)).toBe(20);
+  });
+  it("only Budget Bites slipped", async () => {
+    const { milestones } = await import("@/data/project");
+    const slipped = milestones.flatMap(m => m.activities).filter(a => c.slipDays(a) > 0).map(a => a.name);
+    expect(slipped).toEqual(["Budget Bites Online Competition"]);
+  });
+  it("workshops and seminar are one-day events; Trick or Treat (2 days) is not", async () => {
+    const { milestones } = await import("@/data/project");
+    const oneDay = milestones.flatMap(m => m.activities).filter(c.isOneDay).map(a => a.name);
+    expect(oneDay).toEqual(["Cooking Workshop #1", "Healthy Eating Seminar", "Cooking Workshop #2"]);
+  });
+});

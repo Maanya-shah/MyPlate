@@ -3,6 +3,8 @@ import {
   type GoalResult, type MealCard, type Sponsor,
 } from "@/data/project";
 import type { Val } from "@/lib/placeholder";
+import { differenceInDays, parseISO } from "date-fns";
+import type { Activity } from "@/data/project";
 
 /* Every formula lives here. Each returns Val<number> and is a placeholder
    if ANY of its inputs was a placeholder. Only Received + Committed sponsors
@@ -109,3 +111,11 @@ export const firstPassYield = (cards: MealCard[]) => {
   const passed = cards.filter(c => c.passedFirstReview === true).length;
   return { passed, total: cards.length, pct: (passed / cards.length) * 100 };
 };
+
+/** Days an activity finished after its planned end (0 if on time or early). */
+export const slipDays = (a: Pick<Activity, "plannedEnd" | "actualEnd">) =>
+  Math.max(0, differenceInDays(parseISO(a.actualEnd), parseISO(a.plannedEnd)));
+
+/** True for a single-day event (planned and actual both start and end on the same day). */
+export const isOneDay = (a: Pick<Activity, "plannedStart" | "plannedEnd" | "actualStart" | "actualEnd">) =>
+  a.plannedStart === a.plannedEnd && a.actualStart === a.actualEnd;
