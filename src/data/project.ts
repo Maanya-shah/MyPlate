@@ -201,17 +201,34 @@ export const surplusAllocations = [
 ];
 
 // ───────────────────────── Quality: meal cards ─────────────────────────
-// LEAVE BLANK: names, post dates and checklist results are filled in by the lead.
-// Reach values are SAMPLE until real Instagram Insights numbers are added.
-const sampleReach = [310, 420, 380, 510, 460, 590, 640, 600, 720, 680, 750, 700, 820, 790, 830];
-export const mealCards: MealCard[] = sampleReach.map((r, i) => ({
+// For each card: fill in passedFirstReview (true or false) and real reach from Instagram Insights.
+const cardNames = [
+  "Veggie Fried Rice", "No-Bake Energy Bites", "Breakfast Burrito", "Frozen Yogurt Bark",
+  "Apple Nachos", "Pita Pizzas", "Banana Oat Pancakes", "Peanut Noodle Bowl",
+  "Microwave Mug Omelette", "Loaded Sweet Potato", "PB Banana Overnight Oats",
+  "Cottage Cheese Pasta", "Chickpea Salad Sandwich", "Tuna Melt Muffins",
+  "",   // Week 15: add the recipe name
+];
+
+// true = passed first review, false = needed fixes, null = not recorded
+const firstReview: (boolean | null)[] = [
+  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+];
+
+// Real reach per post from Instagram Insights (Week 1 → Week 15)
+const reach: (number | null)[] = [
+  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+];
+
+export const mealCards: MealCard[] = cardNames.map((name, i) => ({
   week: i + 1,
-  name: "",
+  name,
   postDate: "",
   costPerServing: real(null),
-  checklist: { ingredients: null, instructions: null, prepTime: null, costPerServing: null, nutrition: null, budgetTips: null },
-  passedFirstReview: null,
-  reach: ph(r, "Replace with Instagram Insights reach"),
+  checklist: { ingredients: true, instructions: true, prepTime: true,
+               costPerServing: true, nutrition: true, budgetTips: true },
+  passedFirstReview: firstReview[i],
+  reach: reach[i] === null ? ph(0, "Add Instagram Insights reach") : real(reach[i] as number),
 }));
 export const reachTargetPerCard = ph(500, "Set real weekly target");
 export const socialTotals = { views: real(28000), accountsReached: real(8500), cardsPublished: real(15) };

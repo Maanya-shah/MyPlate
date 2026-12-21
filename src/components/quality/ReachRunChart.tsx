@@ -13,9 +13,12 @@ const AMBER = "hsl(var(--warning))";
 export function ReachRunChart() {
   const { mealCards } = useStore();
   const target = reachTargetPerCard.value;
-  const data = mealCards.map(m => ({ week: `W${m.week}`, reach: m.reach.value }));
-  const sample = reachTargetPerCard.placeholder || mealCards.some(m => m.reach.placeholder);
-  const below = data.filter(d => d.reach < target).length;
+  // ph(0) in project.ts means "not entered yet": leave a gap instead of plotting a fake zero.
+  const notRecorded = (m: (typeof mealCards)[number]) => m.reach.placeholder && m.reach.value === 0;
+  const data = mealCards.map(m => ({ week: `W${m.week}`, reach: notRecorded(m) ? null : m.reach.value }));
+  const recorded = data.filter((d): d is { week: string; reach: number } => d.reach !== null);
+  const sample = reachTargetPerCard.placeholder || mealCards.some(m => m.reach.placeholder && !notRecorded(m));
+  const below = recorded.filter(d => d.reach < target).length;
 
   return (
     <SectionCard
@@ -24,7 +27,14 @@ export function ReachRunChart() {
       figureTitle="Weekly meal card reach vs. target"
       sample={sample}
     >
-      <div className="h-72">
+      <div className="relative h-72">
+        {recorded.length === 0 && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center">
+            <p className="rounded-md border border-dashed bg-card/90 px-4 py-2 text-sm text-muted-foreground">
+              Reach not recorded yet. Add Instagram Insights numbers in <code className="font-mono text-xs">project.ts</code>.
+            </p>
+          </div>
+        )}
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 16, right: 16, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
@@ -36,17 +46,19 @@ export function ReachRunChart() {
             />
             <ReferenceLine y={target} stroke={AMBER} strokeDasharray="6 4" strokeWidth={2}
               label={{ value: `Target ${fmtNumber(target)}${reachTargetPerCard.placeholder ? " (SAMPLE)" : ""}`, position: "insideTopRight", fill: "#92400e", fontSize: 11, fontWeight: 600 }} />
-            <Line type="monotone" dataKey="reach" stroke={LINE} strokeWidth={2} isAnimationActive={false}
-              dot={(p: { cx?: number; cy?: number; payload?: { reach: number }; index?: number }) => (
-                <circle key={p.index} cx={p.cx} cy={p.cy} r={4.5} stroke="#fff" strokeWidth={1.5} fill={(p.payload?.reach ?? 0) < target ? RED : GREEN} />
-              )}
+            <Line type="monotone" dataKey="reach" stroke={LINE} strokeWidth={2} isAnimationActive={false} connectNulls={false}
+              dot={(p: { cx?: number; cy?: number; payload?: { reach: number | null }; index?: number }) =>
+                p.payload?.reach == null || p.cx == null || p.cy == null
+                  ? <g key={p.index} />
+                  : <circle key={p.index} cx={p.cx} cy={p.cy} r={4.5} stroke="#fff" strokeWidth={1.5} fill={p.payload.reach < target ? RED : GREEN} />
+              }
               activeDot={{ r: 6 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-success" />At / above target</span>
-        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-danger" />Below target ({below} of {data.length} weeks)</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-danger" />Below target ({below} of {recorded.length} recorded weeks)</span>
         <span className="flex items-center gap-1.5"><span className="inline-block w-5 border-t-2 border-dashed border-warning" />Target</span>
       </div>
       <p className="mt-3 border-t pt-3 text-sm font-medium tabular-nums">
