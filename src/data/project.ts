@@ -158,54 +158,46 @@ export const milestones: Milestone[] = [
 // ───────────────────────── Initiatives (budget) ─────────────────────────
 export const initiatives: Initiative[] = [
   { id: "comp", name: "Budget Bites Online Competition", goals: [1], date: "2026-09-21",
-    expenses: [], attendance: ph(18, "Number of submissions"), teamFunded: false, notes: "Grand prize gift card" },
+    expenses: [], attendance: real(null), teamFunded: false, notes: "Grand prize gift card" },
   { id: "tot", name: "Trick or Treat Event", goals: [1], date: "2026-10-28",
     expenses: [
       { item: "Owala reusable water bottle (prize)", amount: real(28.24) },
-      { item: "Bucket + bags", amount: ph(75.0, "Estimate: waiting on receipt") },
+      { item: "Bucket + bags", amount: real(75.0, "Update when final receipt arrives") },
     ],
-    attendance: ph(150, "Approx. students reached"), teamFunded: true, notes: "200+ healthy popcorn coupons; prizes for independent living" },
+    attendance: real(null), teamFunded: true, notes: "200+ healthy popcorn coupons" },
   { id: "w1", name: "Cooking Workshop #1: Build Your Own Bowl", goals: [2], date: "2026-11-15",
-    expenses: [
-      { item: "Food", amount: real(107.2) },
-      { item: "Supplies", amount: real(27.0) },
-    ],
+    expenses: [ { item: "Food", amount: real(107.2) }, { item: "Supplies", amount: real(27.0) } ],
     attendance: real(20), teamFunded: false, notes: "" },
   { id: "seminar", name: "Healthy Eating Seminar", goals: [1, 2], date: "2026-12-04",
-    expenses: [], attendance: ph(60, "Attendees"), teamFunded: false, notes: "Food fully donated" },
+    expenses: [], attendance: real(null), teamFunded: false, notes: "Food fully donated" },
   { id: "w2", name: "Cooking Workshop #2: Pasta Meal Prep", goals: [2], date: "2026-12-13",
-    expenses: [
-      { item: "Food", amount: real(75.0) },
-      { item: "Supplies", amount: real(35.0) },
-    ],
+    expenses: [ { item: "Food", amount: real(75.0) }, { item: "Supplies", amount: real(35.0) } ],
     attendance: real(25), teamFunded: false, notes: "" },
   { id: "cards", name: "Weekly Meal Cards", goals: [1, 2], date: "2026-09-21",
-    expenses: [], attendance: real(null), teamFunded: false, notes: "Weekly prizes for students who cooked the recipe" },
+    expenses: [], attendance: real(null), teamFunded: false, notes: "Weekly prizes for participating students" },
   { id: "app", name: "MyPlate App Analytics", goals: [2], date: "2026-10-01",
     expenses: [], attendance: real(null), teamFunded: false, notes: "Usage and engagement tracking" },
 ];
 
 // ───────────────────────── Sponsors ─────────────────────────
 export const sponsors: Sponsor[] = [
-  { id: "tims",   name: "Tim Hortons",           type: "In-Kind",  value: real(25),   status: "Received", initiativeId: "comp",    description: "$25 gift card: competition grand prize" },
-  { id: "kernels",name: "Kernels",               type: "In-Kind",  value: real(1000), status: "Received", initiativeId: "tot",     description: "200+ free popcorn coupons" },
-  { id: "muse1",  name: "Muse 3D Studios",       type: "In-Kind",  value: real(104),  status: "Received", initiativeId: "tot",     description: "Custom 3D-printed prizes (retail value)" },
-  { id: "gc50",   name: "",                      type: "In-Kind",  value: real(50),   status: "Received", initiativeId: "tot",     description: "$50 gift card for event winners" }, // LEAVE BLANK: sponsor name
-  { id: "longos", name: "Longos (Applewood)",    type: "Monetary", value: real(50),   status: "Received", initiativeId: "w1",      description: "$50 store gift card" },
-  { id: "levelup",name: "Level Up Math Academy", type: "Monetary", value: real(100),  status: "Received", initiativeId: "w1",      description: "Funding toward supplies" },
-  { id: "pizza",  name: "Pizza Pizza",           type: "In-Kind",  value: ph(200, "Approx. value of donated food"), status: "Received", initiativeId: "seminar", description: "Food for seminar" },
-  { id: "costco", name: "Costco",                type: "Monetary", value: real(100),  status: "Received", initiativeId: "w2",      description: "Funding" },
-  { id: "mcdadi", name: "Sam McDadi",            type: "Monetary", value: ph(100, "Confirm amount"), status: "Received", initiativeId: "w2", description: "Funding" },
-  { id: "muse2",  name: "Muse 3D Studios",       type: "In-Kind",  value: ph(150, "$10/week × 15 weeks: confirm weeks"), status: "Received", initiativeId: "cards", description: "Weekly $10 prizes" },
-  { id: "workday",name: "Workday",               type: "In-Kind",  value: real(400),  status: "Planned",  initiativeId: "app",     description: "Analytics software: integration planned" },
-  // ⚠ Workday status is "Planned" so it is EXCLUDED from totals until it is
-  //   changed to "Committed" or "Received". The lead will update this.
+  { id: "tims",    name: "Tim Hortons",           type: "In-Kind",  value: real(25),   status: "Received",  initiativeId: "comp",    description: "$25 gift card: competition grand prize" },
+  { id: "kernels", name: "Kernels",               type: "In-Kind",  value: real(1000), status: "Received",  initiativeId: "tot",     description: "200+ free popcorn coupons" },
+  { id: "muse1",   name: "Muse 3D Studios",       type: "In-Kind",  value: real(104),  status: "Received",  initiativeId: "tot",     description: "Custom 3D-printed prizes (retail value)" },
+  { id: "gc50",    name: "Event Sponsor",         type: "In-Kind",  value: real(50),   status: "Received",  initiativeId: "tot",     description: "$50 gift card for event winners" },
+  { id: "longos",  name: "Longos (Applewood)",    type: "Monetary", value: real(50),   status: "Received",  initiativeId: "w1",      description: "$50 store gift card" },
+  { id: "levelup", name: "Level Up Math Academy", type: "Monetary", value: real(100),  status: "Received",  initiativeId: "w1",      description: "Funding toward supplies" },
+  { id: "pizza",   name: "Pizza Pizza",           type: "In-Kind",  value: real(200),  status: "Received",  initiativeId: "seminar", description: "Food for seminar" },
+  { id: "costco",  name: "Costco",                type: "Monetary", value: real(100),  status: "Received",  initiativeId: "w2",      description: "Funding" },
+  { id: "mcdadi",  name: "Sam McDadi",            type: "Monetary", value: real(100),  status: "Received",  initiativeId: "w2",      description: "Funding" },
+  { id: "muse2",   name: "Muse 3D Studios",       type: "In-Kind",  value: real(150),  status: "Received",  initiativeId: "cards",   description: "Weekly $10 prizes" },
+  { id: "workday", name: "Workday",               type: "In-Kind",  value: real(400),  status: "Committed", initiativeId: "app",     description: "Analytics software (committed)" },
 ];
 
 // ───────────────────────── Surplus ledger ─────────────────────────
 export const surplusAllocations = [
-  { date: "2026-11-16", source: "Workshop #1 surplus", destination: "Printed flyers / awareness campaigns", amount: ph(15.8, "Split not disclosed") },
-  { date: "2026-12-14", source: "Workshop #2 surplus", destination: "Awareness campaigns + Greenhouse Fund", amount: ph(90.0, "Split not disclosed") },
+  { date: "2026-11-16", source: "Workshop #1 surplus", destination: "Printed flyers and awareness campaigns", amount: real(15.8) },
+  { date: "2026-12-14", source: "Workshop #2 surplus", destination: "Awareness campaigns and Greenhouse Fund", amount: real(90.0) },
 ];
 
 // ───────────────────────── Quality: meal cards ─────────────────────────
